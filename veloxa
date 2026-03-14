@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veloxa Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Poppins,sans-serif;color:white;overflow-x:hidden;background:black;}
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:rgba(0,0,0,0.35);backdrop-filter:blur(12px);}
+.logo{font-family:Orbitron;font-size:28px;color:#6dfcff;}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav a{text-decoration:none;color:white;font-weight:500;font-size:14px;}
+nav a:hover{color:#6dfcff;}
+
+/* HERO */
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.hero h1{font-size:80px;font-family:Orbitron;color:#6dfcff;}
+.hero p{max-width:650px;margin-top:15px;opacity:.9;}
+.cta{margin-top:30px;padding:14px 35px;background:#6dfcff;border:none;border-radius:30px;font-weight:600;cursor:pointer;transition:.3s;}
+.cta:hover{transform:scale(1.05);box-shadow:0 0 20px #6dfcff;}
+
+/* SECTIONS */
+section{padding:120px 10%;}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:50px;}
+.card{padding:35px;border-radius:15px;background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);transition:.3s;}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 25px rgba(109,252,255,0.3);}
+
+/* ABOUT */
+.about{max-width:800px;margin:auto;text-align:center;line-height:1.6;}
+
+/* CONTACT */
+form{max-width:500px;margin:40px auto;display:flex;flex-direction:column;gap:15px;}
+input,textarea{padding:12px;border:none;border-radius:8px;}
+button.send{background:#6dfcff;border:none;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;}
+button.send:hover{transform:scale(1.03);box-shadow:0 0 15px #6dfcff;}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;opacity:.7;}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+<div class="logo">Veloxa</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<h1>Veloxa Pro</h1>
+<p>A futuristic digital platform for speed, creativity, and limitless innovation.</p>
+<button class="cta" onclick="scrollToSection('features')">Explore Features</button>
+</section>
+
+<section id="features">
+<h2 style="text-align:center;font-size:40px;">Features</h2>
+<div class="features">
+<div class="card"><h3>⚡ Ultra Fast</h3><p>Optimized for speed and performance.</p></div>
+<div class="card"><h3>🌌 Futuristic UI</h3><p>Galaxy inspired interface with floating particles.</p></div>
+<div class="card"><h3>📱 Fully Responsive</h3><p>Works perfectly on desktop, tablet, and mobile.</p></div>
+<div class="card"><h3>🚀 Scalable</h3><p>Built to grow with your projects and audience.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2 style="text-align:center;font-size:40px;">About Veloxa</h2>
+<p class="about">Veloxa Pro is designed to empower creators and developers with a sleek, futuristic interface and high performance. With 3D galaxy effects, smooth animations, and responsive design, your digital presence will stand out from the rest.</p>
+</section>
+
+<section id="contact">
+<h2 style="text-align:center;font-size:40px;">Contact</h2>
+<form id="contactForm">
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="send" type="submit">Send Message</button>
+</form>
+<p id="msg" style="text-align:center;"></p>
+</section>
+
+<footer>© 2026 Veloxa Pro — All Rights Reserved</footer>
+
+<script>
+// STARFIELD ANIMATION
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<300;i++){stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,speed:Math.random()*0.6});}
+function animateStars(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="white";stars.forEach(s=>{s.y+=s.speed;if(s.y>canvas.height)s.y=0;ctx.fillRect(s.x,s.y,s.size,s.size);});requestAnimationFrame(animateStars);}
+animateStars();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+// SCROLL FUNCTION
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+// CONTACT FORM
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();document.getElementById("msg").innerText="Message sent successfully!";
+});
+</script>
+
+</body>
+</html>
